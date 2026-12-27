@@ -49,8 +49,8 @@ switch = r"""
 """
 
 def package():
-    top=home_page(PUBLISH)
-    ref=reference_page(PUBLISH)
+    top=home_page(PUBLISH,preview=True)
+    ref=reference_page(PUBLISH,preview=True)
     doc=top.split('<style>')[0].replace('<link rel="canonical"','<meta name="robots" content="noindex,nofollow"><link rel="canonical"')
     style=lambda text:text.split('<style>',1)[1].split('</style>',1)[0]
     doc+='<style id="homeStyle">'+style(top)+'</style>\n<style id="readerStyle">'+style(ref)+'</style></head>'

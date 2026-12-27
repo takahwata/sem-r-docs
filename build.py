@@ -62,7 +62,7 @@ BRAND = '''<svg xmlns="http://www.w3.org/2000/svg" class="brandmark" viewBox="0 
 def brand(href):
     return f'<a class="brand" href="{href}" aria-label="SEMリサーチ 資料室 トップ">{BRAND}<span>SEMリサーチ</span><b>資料室</b></a>'
 
-def shell(body,article,base):
+def shell(body,article,base,*,preview=False):
     root='../' if article else './'
     ref='./' if article else SLUG
     mainpage='' if article else ' aria-current="page"'
@@ -86,11 +86,12 @@ def shell(body,article,base):
     style=load('common.css')+'\n'+((load('tables.css')+'\n'+color+'\n'+load('reference.css')) if article else load('home.css'))
     script=load('navigation.js')+'\n'+(load('reference.js') if article else load('search.js'))
     robots='' if base==PUBLISH else '<meta name="robots" content="noindex,follow">'
+    analytics='<script>\n'+load('ga4.js')+'\n</script>\n' if base==PUBLISH and not preview else ''
     social=base+('updates.png' if article else 'library.png')
     return f'''<!doctype html>
 <html lang="ja" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>{page_title}</title><meta name="description" content="{description}">
+{analytics}<title>{page_title}</title><meta name="description" content="{description}">
 <link rel="canonical" href="{destination}">{robots}
 <meta name="theme-color" content="#f1f7f3"><link rel="icon" href="data:image/svg+xml,{encoded_mark()}">
 <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:locale" content="ja_JP">
@@ -159,7 +160,7 @@ def catalog():
         arr.append([r['id'],label,' '.join([label]+keywords),r.get('s'),r.get('e') or (ASOF if r.get('mark')=='展開中' else r.get('s')),labels])
     return dump({'years':YEARS,'rows':arr})
 
-def home_page(base):
+def home_page(base,*,preview=False):
     return shell(f'''<main id="main">
 <section class="hero">
 <div class="wrap hero-in">
@@ -185,10 +186,10 @@ def home_page(base):
 <section class="bulletin" aria-labelledby="news-heading"><div class="bulletin-top"><h2 class="hub-heading" id="news-heading">{icon('pulse')}Googleアップデートの最新状況</h2>
 <small>最終確認　{jp(ASOF)}（日本時間）</small></div>
 <ul>{news()}</ul><p>日付は原則として米国時間です。<a href="{SLUG}#notice-guide">日付の見方{icon("chev")}</a></p>
-</section></div></main><script type="application/json" id="catalog">{catalog()}</script>''',False,base)
+</section></div></main><script type="application/json" id="catalog">{catalog()}</script>''',False,base,preview=preview)
 
 NAV=[('latest','最新状況','pulse'),('lookup','名称・日付で検索','search'),('compare','年別グラフ','chart'),('archive','年別の記録','date'),('kinds','6種類の違い','layers'),('rules','日付・集計の見方','info'),('bibliography','参考資料','book')]
-def reference_page(base):
+def reference_page(base,*,preview=False):
     years=''.join(f'<a href="#year-{y}">{y}</a>' for y in YEARS)
     links=''.join(f'<a href="#{key}" class="nav-{key}">{icon(ic)}{label}</a>' for key,label,ic in NAV)
     select=''.join(f'<option value="{k}">{v}</option>' for k,v,_ in NAV)
@@ -218,7 +219,7 @@ def reference_page(base):
 {S['rules']}
 {S['bibliography']}
 </div></div></main>
-<script type="application/json" id="records">{dump(D)}</script>''',True,base)
+<script type="application/json" id="records">{dump(D)}</script>''',True,base,preview=preview)
 
 def build(target,host):
     import shutil

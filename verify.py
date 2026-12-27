@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import argparse, json, xml.etree.ElementTree as ET
-from build import ROOT, PUBLISH, SLUG, V, D, EVENTS, TABLE, YEARS, ASOF
+from build import ROOT, PUBLISH, SLUG, V, D, EVENTS, TABLE, YEARS, ASOF, load
 
 class SitePage(HTMLParser):
     def __init__(self,path):
@@ -18,7 +18,8 @@ class SitePage(HTMLParser):
         self.read=None
         self.opened=[]
         self.records={}
-        self.feed((path/'index.html').read_text(encoding='utf-8'))
+        self.html=(path/'index.html').read_text(encoding='utf-8')
+        self.feed(self.html)
         self.close()
 
     def handle_starttag(self,tag,attrs):
@@ -52,7 +53,15 @@ def verify(path,base):
     assert present==expected,(present^expected)
     assert {n.text for n in ET.parse(path/'sitemap.xml').findall('.//{*}loc')}==set(pages)
     assert base+'sitemap.xml' in (path/'robots.txt').read_text(encoding='utf-8')
+    ga4=load('ga4.js')
+    assert f"var ALLOWED_HOST = '{urlsplit(PUBLISH).hostname}';" in ga4
+    assert "var GA4_ID = 'G-VYJ959SB64';" in ga4
+    copies=int(base==PUBLISH)
     for url,page in pages.items():
+        head=page.html.partition('</head>')[0]
+        assert head.count('<script>\n'+ga4+'\n</script>')==copies,url
+        for marker in ('G-VYJ959SB64','googletagmanager.com/','client_probe'):
+            assert page.html.count(marker)==copies,(url,marker)
         assert page.ct==1 and page.canonical==url and len(page.ld)==1
         assert page.noindex==(base!=PUBLISH)
         assert page.image.startswith(base)
@@ -75,7 +84,16 @@ def verify(path,base):
     assert {r[0] for r in pages[base].records['catalog']['rows']}==keys
     if ASOF=='2026-12-27':
         assert [len(EVENTS),len(D['extra']),len(D['pre'])]==[59,23,1]
-        assert sum(s.startswith('src-') for s in ids)==180
+        # Preserve historical fragment links and keep approximate dates out of day searches.
+        assert {s for s in ids if s.startswith('src-')}=={f'src-{i:03d}' for i in range(1,194)}
+        extra={x['id']:x for x in D['extra']}
+        for rid,announced in [('R20180924','2018-09-24'),('R20180927','2018-09-29'),
+                              ('R20190801','2019-08-01'),('R20231115','2023-11-15'),
+                              ('R20240731','2024-07-31')]:
+            row=extra[rid]
+            assert row['pub']==announced and not row['s'] and not row['e'],rid
+        assert extra['R20231115']['preDate']=='2023-05-10'
+        assert sum(x['cat']==0 for x in EVENTS)==29
         assert [n for y,n in TABLE]==[3,3,3,10,10,9,7,4,10]
         update=next(i for i in EVENTS if i['id']=='U20261202')
         assert [update[k] for k in ('preDate','s','published','e')]==['2026-11-24','2026-12-02','2026-12-16','2026-12-18']
