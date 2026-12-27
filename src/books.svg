@@ -1,0 +1,105 @@
+<svg class="books" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" fill="none" aria-hidden="true" role="presentation">
+<defs>
+  <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H4 M2 0V4" stroke="#173c32" stroke-width=".7" opacity=".26"/></pattern>
+  <pattern id="edges" width="64" height="7" patternUnits="userSpaceOnUse"><path d="M0 1H64 M0 4H32 M44 4H64" stroke="#728c7c" stroke-width=".74" opacity=".63"/></pattern>
+  <linearGradient id="ivory" x1="0" x2=".8" y2=".8"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#f4efdd"/></linearGradient>
+  <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#105d4f"/><stop offset=".16" stop-color="#23816c"/><stop offset=".5" stop-color="#156453"/><stop offset=".9" stop-color="#0c4b40"/><stop offset="1" stop-color="#0b392f"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#b4761d"/><stop offset=".21" stop-color="#ffe5a6"/><stop offset=".65" stop-color="#dfaa47"/><stop offset="1" stop-color="#986025"/></linearGradient>
+  <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bce1d7" stop-opacity=".85"/><stop offset=".4" stop-color="#e1f5ef" stop-opacity=".25"/><stop offset="1" stop-color="#6bac96" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="grip" x2="0" y2="1"><stop stop-color="#0b392f"/><stop offset=".25" stop-color="#347d68"/><stop offset=".62" stop-color="#064939"/><stop offset="1" stop-color="#0b2f29"/></linearGradient>
+  <filter id="shade" x="-.3" y="-.6" width="1.65" height="2.2"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3.4"/></filter>
+  <g id="plus" stroke="#669a88" stroke-width="1.3"><path d="M-5 0H5 M0 -5V5"/></g>
+  <g id="marker" fill="#e7a947" stroke="#725026" stroke-linejoin="round"><path d="M0 0h24l11 36-14-4-11 11z"/><path d="M1 2h22l2 7-23-1" stroke="none" fill="#99601f" opacity=".35"/></g>
+</defs>
+<g fill="none" opacity=".64" stroke="#86ac9c" stroke-width=".9">
+ <path d="M18 257 311 90 536 195M16 277 272 395M23 201 307 335 535 210M319 45 499 130V261M70 142V309M266 28V344" stroke-dasharray="3 5"/>
+ <ellipse cx="279" cy="239" rx="231" ry="100" transform="rotate(-6 279 239)" stroke-dasharray="1.8 4"/>
+</g>
+<use href="#plus" x="45" y="142"/><use href="#plus" x="165" y="54"/><use href="#plus" x="503" y="102"/><use href="#plus" x="410" y="327"/><use href="#plus" x="70" y="293"/>
+<path d="M62 248 260 149 491 233 292 359Z" fill="#215a4b" opacity=".18" filter="url(#shade)"/>
+<g stroke="#163f36" stroke-linejoin="round" stroke-width="1.5">
+ <!-- Bound volume, lower -->
+ <path d="m64 191 183-91 210 87v50L273 343 64 254Q47 247 50 218Q51 198 64 191Z" fill="#0c5043"/>
+ <g transform="matrix(1 -.572 0 1 274 289)">
+  <path d="M2-1H181V46H2Z" fill="#edecdc"/>
+  <path d="M8 3H181V42H8Z" fill="url(#edges)" stroke="none"/>
+  <path d="M4 2H181V8H4Z" fill="#143d33" opacity=".23" stroke="none"/>
+  <path d="M0-4H184v5H0M0 46H184v6H0" fill="#1e6957"/>
+ </g>
+ <g transform="matrix(1 .425 0 1 62 191)">
+  <path d="M4 0H218Q204 6 204 32T219 63H4Q-12 63-12 32T4 0Z" fill="url(#cloth)"/>
+  <path d="M4 0H218Q204 6 204 32T219 63H4Q-12 63-12 32T4 0Z" fill="url(#weave)"/>
+  <g stroke="#edd399" fill="none" stroke-width="2">
+   <path d="M18 3Q-2 33 18 60M24 3Q3 33 24 60M190 3Q168 33 190 60M196 3Q175 33 196 60"/>
+   <path d="M51 15H151V47H51Z" stroke-width="1"/><path d="M64 26H136M81 36H119" stroke-width="3"/>
+  </g>
+ </g>
+ <use href="#marker" transform="translate(321 284) skewY(-29)"/>
+ <!-- Linen volume -->
+ <path d="m76 151 154-95 228 90-5 48-154 99-220-88q-17-5-17-27t14-27z" fill="#8bbda8"/>
+ <g transform="matrix(1 -.65 0 1 299 248)">
+  <path d="M2-4H150V39H2Z" fill="#faf7e9"/>
+  <path d="M7-3H150V39H7Z" fill="url(#edges)" stroke="none"/>
+  <path d="M4-2H150v6H4Z" fill="#466c5d" opacity=".18" stroke="none"/>
+  <path d="M0 38H156v7H0M0-9H156v5H0" fill="#87b5a0"/>
+ </g>
+ <path d="m73 151 159-98 223 84-155 105Z" fill="#97c8b3"/>
+ <g transform="matrix(1 .40 0 1 75 152)">
+  <path d="M1 0H231Q216 5 216 28T231 52H2Q-13 52-13 26T1 0Z" fill="#c2ddc8"/>
+  <path d="M1 0H231Q216 5 216 28T231 52H2Q-13 52-13 26T1 0Z" fill="url(#weave)" opacity=".6"/>
+  <path d="M1 2Q-7 9-7 19H215Q215 8 224 2Z" fill="#fbfbea" stroke="none" opacity=".42"/>
+  <path d="M3 46 219 45M16 0Q-2 31 16 50M194 1Q179 26 194 50" stroke="#496f5e"/>
+  <path d="M52 20H151M52 30H124" stroke="#356554" stroke-width="3.5"/>
+ </g>
+ <!-- Green binding and paper -->
+ <path d="m70 126 180-101 203 104-2 42-177 106L68 176Z" fill="#105143"/>
+ <g transform="matrix(1 -.595 0 1 271 228)">
+  <path d="M2-2H176V42H2Z" fill="#fff9e6"/>
+  <path d="M6-2H176V42H6Z" fill="url(#edges)" stroke="none"/>
+  <path d="M0-2H176v6H0Z" fill="#143d33" opacity=".18" stroke="none"/>
+  <path d="M-3 42H181V49H-3Z" fill="#20745a"/>
+ </g>
+ <path d="m66 120 182-102 209 97-182 111Z" fill="url(#ivory)"/>
+ <path d="M275 226 457 115v7L275 233Z" fill="#458569"/>
+ <path d="M68 120 248 18 282 34 99 136Z" fill="#1f7d66"/>
+ <path d="M72 121 248 21 M92 132 272 30" stroke="#e2d193" stroke-width="1.6"/>
+ <g transform="matrix(1 .5 0 1 66 120)">
+  <path d="M4 0H213Q201 4 201 24T214 52H3Q-10 52-10 24T4 0Z" fill="url(#cloth)"/>
+  <path d="M4 0H213Q201 4 201 24T214 52H3Q-10 52-10 24T4 0Z" fill="url(#weave)"/>
+  <path d="M21 1Q4 25 21 51M27 1Q11 25 27 51M185 2Q169 26 185 51M191 2Q175 26 191 51" stroke="#f6d18b" stroke-width="2.3"/>
+  <text x="54" y="33" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#ffe8ac" stroke="none" letter-spacing="4">SEM-R</text>
+ </g>
+ <use href="#marker" transform="translate(391 176) skewY(-30) scale(.88)"/>
+</g>
+<!-- Figure on the cover. Its bars come from the reference's annual counts. -->
+<g id="coverplot" transform="matrix(.88 .423 -1 .58 288 47)" fill="#235c48">
+ <path d="M0 0H86V6H0ZM0 11H57V14H0Z"/>
+ <path d="M0 30H157M0 52H157M0 74H157M0 96H157" stroke="#9cafa0" stroke-width=".9" stroke-dasharray="3 3"/>
+ <path d="M0 25V97H164" fill="none" stroke="#366855" stroke-width="1.7"/>
+ %%bars%%
+ <path d="M0 109H70M0 116H95M114 116H156" stroke="#618475" stroke-width="2"/>
+ <rect x="0" y="129" width="41" height="3" fill="#d0a052"/>
+</g>
+<g transform="rotate(34 352 146)">
+ <ellipse cx="368" cy="174" rx="79" ry="66" fill="#142e27" opacity=".23" filter="url(#soft)"/>
+ <rect x="437" y="152" width="128" height="25" rx="10" fill="#15382d" opacity=".18" filter="url(#shade)"/>
+ <g stroke="#193e35" stroke-width="1.8">
+  <rect x="421" y="140" width="42" height="22" rx="5" fill="url(#gold)"/>
+  <path d="M458 134H561Q578 134 578 151T561 168H458Q445 151 458 134Z" fill="url(#grip)"/>
+  <path d="M466 140H560" stroke="#91b5a3" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M452 133H466Q456 151 467 169H452Q441 151 452 133Z" fill="url(#gold)"/>
+  <ellipse cx="352" cy="157" rx="82" ry="72" fill="#0c4a3e"/>
+  <ellipse cx="352" cy="149" rx="82" ry="72" fill="#288369"/>
+  <ellipse cx="352" cy="149" rx="77" ry="67" fill="#0d4c3e" stroke="#e4cc90" stroke-width="2.5"/>
+  <ellipse cx="352" cy="149" rx="69" ry="59.5" fill="url(#ivory)"/>
+ </g>
+ <clipPath id="lens"><ellipse cx="352" cy="149" rx="68" ry="58"/></clipPath>
+ <g clip-path="url(#lens)">
+   <use href="#coverplot" transform="translate(352 149) rotate(-34) scale(1.45) translate(-349 -142)"/>
+   <ellipse cx="352" cy="149" rx="68" ry="58" fill="url(#glass)"/>
+   <path d="M291 151Q290 105 344 98M368 99l8 3" stroke="white" stroke-width="5" opacity=".85" stroke-linecap="round"/>
+   <path d="M309 203 347 83 367 86 324 210M333 211 377 87" stroke="#fff" stroke-width="5" fill="white" opacity=".24"/>
+ </g>
+</g>
+</svg>
