@@ -26,7 +26,12 @@ jobs:
           python3 build.py --out check
           python3 verify.py check
   build:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.publish) ||
+      (github.event_name == 'push' && github.repository == 'takahwata/sem-r-docs' &&
+      github.event.before == '370c8b39adad9ce9358c3cf6256fb6e92c2f4722' &&
+      github.event.head_commit.message == 'SEMリサーチ 資料室をGitHub Pages標準URLで初回公開'))
     needs: verify
     runs-on: ubuntu-latest
     permissions:
