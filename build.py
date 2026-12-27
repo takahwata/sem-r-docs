@@ -112,7 +112,9 @@ def shell(body,article,base,*,preview=False):
 {body}
 <footer class="site-foot"><div class="wrap"><div class="footline">{brand(root)}
 <a class="to-top" href="#top">ページの先頭へ{icon('up')}</a></div>
-<div class="legal"><span lang="en">© SEM Research</span><a class="outlink" href="{MAIN}" target="_blank" rel="noopener">SEMリサーチへ{icon('out')}</a></div></div></footer>
+<div class="legal"><span lang="en">© SEM Research</span>
+<a href="https://www.sem-r.com/privacy">利用者情報の外部送信について</a>
+<a class="outlink" href="{MAIN}" target="_blank" rel="noopener">SEMリサーチへ{icon('out')}</a></div></div></footer>
 <script>{script}</script>
 </body></html>
 '''

@@ -46,7 +46,7 @@ a:hover{color:var(--dark);text-decoration-color:currentColor}
 .site-foot{background:#f4f8f5;border-top:1px solid var(--stroke);padding:34px 0 27px;margin-top:72px}
 .site-foot .brand{font-size:18px}.site-foot .brand b{font-size:15px}.site-foot .brandmark{width:29px;height:29px}
 .to-top{font-size:13px;color:var(--main);font-weight:550}
-.legal{color:var(--sub);font-size:13px;border-top:1px solid var(--stroke);padding-top:20px;margin-top:23px}.legal span{font-family:var(--latin)}
+.legal{flex-wrap:wrap;gap:12px 24px;color:var(--sub);font-size:13px;border-top:1px solid var(--stroke);padding-top:20px;margin-top:23px}.legal span{font-family:var(--latin);margin-right:auto}
 .legal .outlink{font-size:12px}
 .fine,small{font-size:13px;color:var(--sub);line-height:1.75}
 @media(max-width:880px){
@@ -58,6 +58,9 @@ a:hover{color:var(--dark);text-decoration-color:currentColor}
  .brand,.site-foot .brand{font-size:17px}.brand b,.site-foot .brand b{font-size:14px;margin-left:9px;padding-left:9px}
  .brandmark,.site-foot .brandmark{width:26px;height:26px;margin-right:7px}
  .site-foot{padding:25px 0;margin-top:46px}.legal{margin-top:18px;padding-top:16px}.filing,.filing small{font-size:12px}.to-top{font-size:12px}
+}
+@media(max-width:540px){
+ .legal{flex-direction:column;align-items:flex-start;gap:10px}
 }
 @media(max-width:400px){
  .head-in{gap:5px}.mainnav .outlink{font-size:11px}.brand,.site-foot .brand{font-size:16px}
